@@ -1,0 +1,1971 @@
+{
+ "version": "2.3.0",
+ "summary": {
+  "title": "AWS 웹 서비스 위협 모델",
+  "owner": "심수빈",
+  "description": "EC2 웹앱, RDS, S3로 구성된 3계층 웹 서비스. 사용자는 인터넷으로 접속하고 관리자는 AWS 콘솔로 관리한다. 집중 범위: S3에 저장된 데이터의 유출 경로.",
+  "id": 0
+ },
+ "detail": {
+  "contributors": [],
+  "diagrams": [
+   {
+    "id": 0,
+    "title": "AWS 웹 서비스 DFD",
+    "diagramType": "STRIDE",
+    "placeholder": "New STRIDE diagram description",
+    "thumbnail": "./public/content/images/thumbnail.stride.jpg",
+    "version": "2.4.0",
+    "description": "보안 적용 전(현재) 상태",
+    "cells": [
+     {
+      "position": {
+       "x": 260,
+       "y": 90
+      },
+      "size": {
+       "width": 300,
+       "height": 390
+      },
+      "attrs": {
+       "label": {
+        "text": "Public 서브넷"
+       }
+      },
+      "visible": true,
+      "shape": "trust-boundary-box",
+      "id": "c818b433-d95f-4df2-bffa-7884cbf60d40",
+      "zIndex": -1,
+      "data": {
+       "type": "tm.BoundaryBox",
+       "name": "Public 서브넷",
+       "description": "",
+       "isTrustBoundary": true,
+       "hasOpenThreats": false
+      }
+     },
+     {
+      "position": {
+       "x": 610,
+       "y": 90
+      },
+      "size": {
+       "width": 280,
+       "height": 170
+      },
+      "attrs": {
+       "label": {
+        "text": "Private 서브넷"
+       }
+      },
+      "visible": true,
+      "shape": "trust-boundary-box",
+      "id": "553670b5-e209-4310-9205-0c1a2420c5f4",
+      "zIndex": -1,
+      "data": {
+       "type": "tm.BoundaryBox",
+       "name": "Private 서브넷",
+       "description": "",
+       "isTrustBoundary": true,
+       "hasOpenThreats": false
+      }
+     },
+     {
+      "position": {
+       "x": 260,
+       "y": 540
+      },
+      "size": {
+       "width": 630,
+       "height": 180
+      },
+      "attrs": {
+       "label": {
+        "text": "관리 영역"
+       }
+      },
+      "visible": true,
+      "shape": "trust-boundary-box",
+      "id": "bf8faffd-d7aa-4bf4-af99-f39ff6cbf8f2",
+      "zIndex": -1,
+      "data": {
+       "type": "tm.BoundaryBox",
+       "name": "관리 영역",
+       "description": "",
+       "isTrustBoundary": true,
+       "hasOpenThreats": false
+      }
+     },
+     {
+      "shape": "trust-boundary-curve",
+      "attrs": {
+       "line": {
+        "targetMarker": "",
+        "sourceMarker": ""
+       }
+      },
+      "width": 200,
+      "height": 100,
+      "zIndex": 10,
+      "labels": [
+       {
+        "markup": [
+         {
+          "tagName": "ellipse",
+          "selector": "labelBody"
+         },
+         {
+          "tagName": "text",
+          "selector": "labelText"
+         }
+        ],
+        "attrs": {
+         "labelText": {
+          "text": "인터넷 | AWS 경계",
+          "textAnchor": "middle",
+          "textVerticalAnchor": "middle"
+         },
+         "labelBody": {
+          "ref": "labelText",
+          "refRx": "50%",
+          "refRy": "60%",
+          "fill": "#fff",
+          "strokeWidth": 0
+         },
+         "text": {
+          "text": "인터넷 | AWS 경계"
+         }
+        },
+        "position": {
+         "distance": 0.5,
+         "args": {
+          "keepGradient": true,
+          "ensureLegibility": true
+         }
+        }
+       }
+      ],
+      "connector": "smooth",
+      "data": {
+       "type": "tm.Boundary",
+       "name": "인터넷 | AWS 경계",
+       "description": "",
+       "isTrustBoundary": true,
+       "hasOpenThreats": false
+      },
+      "id": "de3a2993-fc10-4225-8e58-42572a34523d",
+      "source": {
+       "x": 225,
+       "y": 60
+      },
+      "target": {
+       "x": 225,
+       "y": 740
+      },
+      "vertices": []
+     },
+     {
+      "position": {
+       "x": 20,
+       "y": 180
+      },
+      "size": {
+       "width": 160,
+       "height": 80
+      },
+      "attrs": {
+       "text": {
+        "text": "사용자"
+       },
+       "body": {
+        "stroke": "#333333",
+        "strokeWidth": 1.5,
+        "strokeDasharray": null
+       }
+      },
+      "visible": true,
+      "shape": "actor",
+      "ports": {
+       "groups": {
+        "top": {
+         "position": "top",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        },
+        "right": {
+         "position": "right",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        },
+        "bottom": {
+         "position": "bottom",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        },
+        "left": {
+         "position": "left",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        }
+       },
+       "items": [
+        {
+         "group": "top",
+         "id": "7074ddb2-c64f-456a-b0db-19464c47e820"
+        },
+        {
+         "group": "right",
+         "id": "389d8ab3-4b35-42b7-a824-0bacf28e954d"
+        },
+        {
+         "group": "bottom",
+         "id": "9cc4c74c-8cdc-4b08-8ad7-6045cd64002a"
+        },
+        {
+         "group": "left",
+         "id": "035ed30d-b827-41da-866e-5c107b1bdcea"
+        }
+       ]
+      },
+      "id": "9699005d-bcfd-4ddb-a087-054256b6e212",
+      "zIndex": 6,
+      "data": {
+       "type": "tm.Actor",
+       "name": "사용자",
+       "description": "",
+       "outOfScope": false,
+       "reasonOutOfScope": "",
+       "threats": [],
+       "hasOpenThreats": false,
+       "isTrustBoundary": false,
+       "providesAuthentication": false
+      }
+     },
+     {
+      "position": {
+       "x": 20,
+       "y": 590
+      },
+      "size": {
+       "width": 160,
+       "height": 80
+      },
+      "attrs": {
+       "text": {
+        "text": "관리자"
+       },
+       "body": {
+        "stroke": "red",
+        "strokeWidth": 2.5,
+        "strokeDasharray": null
+       }
+      },
+      "visible": true,
+      "shape": "actor",
+      "ports": {
+       "groups": {
+        "top": {
+         "position": "top",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        },
+        "right": {
+         "position": "right",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        },
+        "bottom": {
+         "position": "bottom",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        },
+        "left": {
+         "position": "left",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        }
+       },
+       "items": [
+        {
+         "group": "top",
+         "id": "e9b157ff-5577-466c-957b-1800436477ba"
+        },
+        {
+         "group": "right",
+         "id": "fe7b5931-4c21-484d-a1dd-41aa694f49c7"
+        },
+        {
+         "group": "bottom",
+         "id": "5a4464cf-bfe8-46a7-89b6-dd37558c1a4e"
+        },
+        {
+         "group": "left",
+         "id": "4c6695fb-855e-4926-b9c5-bf6e06e15efe"
+        }
+       ]
+      },
+      "id": "8b7794f7-9585-41a2-84f1-5f13d5b4bcc1",
+      "zIndex": 7,
+      "data": {
+       "type": "tm.Actor",
+       "name": "관리자",
+       "description": "",
+       "outOfScope": false,
+       "reasonOutOfScope": "",
+       "threats": [
+        {
+         "status": "Open",
+         "severity": "Medium",
+         "title": "관리자 계정 탈취",
+         "type": "Spoofing",
+         "modelType": "STRIDE",
+         "description": "관리자 콘솔 계정이 탈취되면 공격자가 버킷 정책이나 Block Public Access 설정을 바꿔 데이터를 노출시킬 수 있다.",
+         "mitigation": "- 관리자 MFA 필수\n- 루트 계정 사용 금지\n- 관리자 권한 최소화",
+         "id": "e12ce0c1-8d79-4adf-a04f-c5500dc9d08e"
+        }
+       ],
+       "hasOpenThreats": true,
+       "isTrustBoundary": false,
+       "providesAuthentication": false
+      }
+     },
+     {
+      "position": {
+       "x": 350,
+       "y": 140
+      },
+      "size": {
+       "width": 120,
+       "height": 120
+      },
+      "attrs": {
+       "text": {
+        "text": "웹앱 (EC2)"
+       },
+       "body": {
+        "stroke": "red",
+        "strokeWidth": 2.5,
+        "strokeDasharray": null
+       }
+      },
+      "visible": true,
+      "shape": "process",
+      "ports": {
+       "groups": {
+        "top": {
+         "position": "top",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        },
+        "right": {
+         "position": "right",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        },
+        "bottom": {
+         "position": "bottom",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        },
+        "left": {
+         "position": "left",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        }
+       },
+       "items": [
+        {
+         "group": "top",
+         "id": "2c6b1943-79cc-47f0-8b0f-5c7ba98d71f4"
+        },
+        {
+         "group": "right",
+         "id": "1cdb7cb5-58cd-4b2e-afd2-5facd1ef1724"
+        },
+        {
+         "group": "bottom",
+         "id": "04390be3-6b78-4b3b-9f37-595cb85e0ed1"
+        },
+        {
+         "group": "left",
+         "id": "9491225b-c975-442d-a3f3-748643db6376"
+        }
+       ]
+      },
+      "id": "7796f417-db8a-4bce-8560-871e3a969c91",
+      "zIndex": 8,
+      "data": {
+       "type": "tm.Process",
+       "name": "웹앱 (EC2)",
+       "description": "",
+       "outOfScope": false,
+       "reasonOutOfScope": "",
+       "threats": [
+        {
+         "status": "Open",
+         "severity": "High",
+         "title": "SSRF: 사용자 입력 URL을 서버가 그대로 요청",
+         "type": "Elevation of privilege",
+         "modelType": "STRIDE",
+         "description": "이미지 URL 가져오기 같은 기능에서 사용자가 넣은 URL을 검증 없이 요청하면, 공격자가 169.254.169.254(IMDS) 같은 내부 주소를 요청하게 만들 수 있다.",
+         "mitigation": "- 요청 가능한 URL 허용 목록 검증\n- 내부/링크로컬 주소 차단\n- AWS WAF SSRF 관련 규칙",
+         "id": "05aca61d-d4c6-48bb-8ca6-0117fd2b4cdd"
+        },
+        {
+         "status": "Open",
+         "severity": "High",
+         "title": "과도한 IAM 역할 권한",
+         "type": "Elevation of privilege",
+         "modelType": "STRIDE",
+         "description": "웹앱 EC2 역할이 s3:* 등 넓은 권한을 가지면, 자격증명이 탈취됐을 때 모든 버킷에 접근할 수 있다.",
+         "mitigation": "- 최소 권한: 해당 버킷의 필요한 동작(GetObject/PutObject)만 허용",
+         "id": "0aa1cb0f-6558-497f-b134-40fa9cc32e4b"
+        }
+       ],
+       "hasOpenThreats": true,
+       "handlesCardPayment": false,
+       "handlesGoodsOrServices": false,
+       "isWebApplication": false,
+       "privilegeLevel": ""
+      }
+     },
+     {
+      "position": {
+       "x": 360,
+       "y": 330
+      },
+      "size": {
+       "width": 100,
+       "height": 100
+      },
+      "attrs": {
+       "text": {
+        "text": "IMDS (메타데이터)"
+       },
+       "body": {
+        "stroke": "red",
+        "strokeWidth": 2.5,
+        "strokeDasharray": null
+       }
+      },
+      "visible": true,
+      "shape": "process",
+      "ports": {
+       "groups": {
+        "top": {
+         "position": "top",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        },
+        "right": {
+         "position": "right",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        },
+        "bottom": {
+         "position": "bottom",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        },
+        "left": {
+         "position": "left",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        }
+       },
+       "items": [
+        {
+         "group": "top",
+         "id": "c4cb6885-8e85-4752-b3f3-5112439f8edc"
+        },
+        {
+         "group": "right",
+         "id": "7724c7e1-53f9-4e6e-9565-2bc4e3ff4501"
+        },
+        {
+         "group": "bottom",
+         "id": "37c97e1b-ab7c-47e1-9f8f-ea77762b9163"
+        },
+        {
+         "group": "left",
+         "id": "3dc5fa37-86a9-4223-ab28-d5569e8a4bf5"
+        }
+       ]
+      },
+      "id": "cfb68687-c238-4936-a8ff-8ec501c05fe5",
+      "zIndex": 9,
+      "data": {
+       "type": "tm.Process",
+       "name": "IMDS (메타데이터)",
+       "description": "",
+       "outOfScope": false,
+       "reasonOutOfScope": "",
+       "threats": [
+        {
+         "status": "Open",
+         "severity": "High",
+         "title": "IMDS에서 IAM 임시 자격증명 탈취",
+         "type": "Elevation of privilege",
+         "modelType": "STRIDE",
+         "description": "SSRF로 IMDSv1에 요청하면 토큰 없이 EC2 역할의 임시 자격증명을 받을 수 있다. (Capital One 사고 유형)",
+         "mitigation": "- IMDSv2 강제 (세션 토큰 필수)\n- 응답 hop limit 1로 제한",
+         "id": "79da8e42-83a2-4303-8f43-5cd17cdecf9a"
+        }
+       ],
+       "hasOpenThreats": true,
+       "handlesCardPayment": false,
+       "handlesGoodsOrServices": false,
+       "isWebApplication": false,
+       "privilegeLevel": ""
+      }
+     },
+     {
+      "position": {
+       "x": 670,
+       "y": 140
+      },
+      "size": {
+       "width": 160,
+       "height": 80
+      },
+      "attrs": {
+       "text": {
+        "text": "RDS (회원·주문)"
+       },
+       "topLine": {
+        "stroke": "#333333",
+        "strokeWidth": 1.5,
+        "strokeDasharray": null
+       },
+       "bottomLine": {
+        "stroke": "#333333",
+        "strokeWidth": 1.5,
+        "strokeDasharray": null
+       }
+      },
+      "visible": true,
+      "shape": "store",
+      "ports": {
+       "groups": {
+        "top": {
+         "position": "top",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        },
+        "right": {
+         "position": "right",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        },
+        "bottom": {
+         "position": "bottom",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        },
+        "left": {
+         "position": "left",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        }
+       },
+       "items": [
+        {
+         "group": "top",
+         "id": "d4068b6a-5bb4-466b-adf0-fddde69b9df1"
+        },
+        {
+         "group": "right",
+         "id": "190704c6-2db9-4ebd-a282-5f78595e2b67"
+        },
+        {
+         "group": "bottom",
+         "id": "d13a23ff-6040-4093-931c-ea2bb3f68878"
+        },
+        {
+         "group": "left",
+         "id": "9dbb5bec-04d1-4497-ab6f-436b1c1f7cb0"
+        }
+       ]
+      },
+      "id": "e4d7d66b-fff8-49de-b438-ba1be45995c7",
+      "zIndex": 10,
+      "data": {
+       "type": "tm.Store",
+       "name": "RDS (회원·주문)",
+       "description": "",
+       "outOfScope": true,
+       "reasonOutOfScope": "이번 범위(S3 데이터 유출 경로) 밖: 위협은 식별했으나 이번 설계에서 제외",
+       "threats": [],
+       "hasOpenThreats": false,
+       "isTrustBoundary": false,
+       "isALog": false,
+       "storesCredentials": false,
+       "isEncrypted": false,
+       "isSigned": false
+      }
+     },
+     {
+      "position": {
+       "x": 670,
+       "y": 330
+      },
+      "size": {
+       "width": 160,
+       "height": 80
+      },
+      "attrs": {
+       "text": {
+        "text": "S3 (업로드 파일)"
+       },
+       "topLine": {
+        "stroke": "red",
+        "strokeWidth": 2.5,
+        "strokeDasharray": null
+       },
+       "bottomLine": {
+        "stroke": "red",
+        "strokeWidth": 2.5,
+        "strokeDasharray": null
+       }
+      },
+      "visible": true,
+      "shape": "store",
+      "ports": {
+       "groups": {
+        "top": {
+         "position": "top",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        },
+        "right": {
+         "position": "right",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        },
+        "bottom": {
+         "position": "bottom",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        },
+        "left": {
+         "position": "left",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        }
+       },
+       "items": [
+        {
+         "group": "top",
+         "id": "43379d52-0238-42ae-ac68-759d922c9b3e"
+        },
+        {
+         "group": "right",
+         "id": "b691543a-a51a-4e7c-8979-c4371882e9a1"
+        },
+        {
+         "group": "bottom",
+         "id": "1d2a3219-bc39-44fa-886c-1cf3d8f34141"
+        },
+        {
+         "group": "left",
+         "id": "39865b36-fcaa-462b-9230-1231592be403"
+        }
+       ]
+      },
+      "id": "5aea2202-a907-4ee2-9008-230b0e9cbef0",
+      "zIndex": 11,
+      "data": {
+       "type": "tm.Store",
+       "name": "S3 (업로드 파일)",
+       "description": "",
+       "outOfScope": false,
+       "reasonOutOfScope": "",
+       "threats": [
+        {
+         "status": "Open",
+         "severity": "High",
+         "title": "탈취한 자격증명으로 외부에서 버킷 데이터 다운로드",
+         "type": "Information disclosure",
+         "modelType": "STRIDE",
+         "description": "공격자가 탈취한 임시 자격증명을 자기 컴퓨터에서 사용해 버킷의 객체를 내려받는다.",
+         "mitigation": "- 버킷 정책: aws:SourceVpce 조건으로 VPC 엔드포인트에서 온 요청만 허용\n- SSE-KMS 암호화 + 키 정책으로 웹앱 역할만 복호화 허용",
+         "id": "74d394f0-fbfc-4d74-ae5d-db0cec86ecd3"
+        },
+        {
+         "status": "Open",
+         "severity": "Medium",
+         "title": "버킷 객체 무단 변경·삭제",
+         "type": "Tampering",
+         "modelType": "STRIDE",
+         "description": "쓰기 권한을 얻은 공격자가 업로드 파일을 바꾸거나 지운다.",
+         "mitigation": "- 쓰기 권한 최소화\n- 버전 관리 활성화",
+         "id": "b8826662-ce15-4a84-824d-3c4cc077b368"
+        }
+       ],
+       "hasOpenThreats": true,
+       "isTrustBoundary": false,
+       "isALog": false,
+       "storesCredentials": false,
+       "isEncrypted": false,
+       "isSigned": false
+      }
+     },
+     {
+      "position": {
+       "x": 350,
+       "y": 580
+      },
+      "size": {
+       "width": 110,
+       "height": 110
+      },
+      "attrs": {
+       "text": {
+        "text": "콘솔 / IAM"
+       },
+       "body": {
+        "stroke": "#333333",
+        "strokeWidth": 1.5,
+        "strokeDasharray": null
+       }
+      },
+      "visible": true,
+      "shape": "process",
+      "ports": {
+       "groups": {
+        "top": {
+         "position": "top",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        },
+        "right": {
+         "position": "right",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        },
+        "bottom": {
+         "position": "bottom",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        },
+        "left": {
+         "position": "left",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        }
+       },
+       "items": [
+        {
+         "group": "top",
+         "id": "27c30aea-5e7e-40e7-a259-1291f215bae6"
+        },
+        {
+         "group": "right",
+         "id": "29535c4c-457c-44ec-9eab-ba8092a5f8ec"
+        },
+        {
+         "group": "bottom",
+         "id": "a87f9d06-fb73-401f-b70e-1f8bce172e91"
+        },
+        {
+         "group": "left",
+         "id": "22c7eaf4-bc0a-46fc-9ecd-05a03f1dd37a"
+        }
+       ]
+      },
+      "id": "16920162-7c7e-4a95-8b4c-9da9ca39a02e",
+      "zIndex": 12,
+      "data": {
+       "type": "tm.Process",
+       "name": "콘솔 / IAM",
+       "description": "",
+       "outOfScope": false,
+       "reasonOutOfScope": "",
+       "threats": [],
+       "hasOpenThreats": false,
+       "handlesCardPayment": false,
+       "handlesGoodsOrServices": false,
+       "isWebApplication": false,
+       "privilegeLevel": ""
+      }
+     },
+     {
+      "position": {
+       "x": 670,
+       "y": 600
+      },
+      "size": {
+       "width": 180,
+       "height": 80
+      },
+      "attrs": {
+       "text": {
+        "text": "CloudTrail (API 로그)"
+       },
+       "topLine": {
+        "stroke": "red",
+        "strokeWidth": 2.5,
+        "strokeDasharray": null
+       },
+       "bottomLine": {
+        "stroke": "red",
+        "strokeWidth": 2.5,
+        "strokeDasharray": null
+       }
+      },
+      "visible": true,
+      "shape": "store",
+      "ports": {
+       "groups": {
+        "top": {
+         "position": "top",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        },
+        "right": {
+         "position": "right",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        },
+        "bottom": {
+         "position": "bottom",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        },
+        "left": {
+         "position": "left",
+         "attrs": {
+          "circle": {
+           "r": 4,
+           "magnet": true,
+           "stroke": "#5F95FF",
+           "strokeWidth": 1,
+           "fill": "#fff",
+           "style": {
+            "visibility": "hidden"
+           }
+          }
+         }
+        }
+       },
+       "items": [
+        {
+         "group": "top",
+         "id": "48f76e90-bfb4-4b8b-a5ff-af37622d9eb7"
+        },
+        {
+         "group": "right",
+         "id": "a8206a71-3449-4bee-8566-942606ccbe08"
+        },
+        {
+         "group": "bottom",
+         "id": "8053dd2f-32b5-4a4b-a7f4-cf932b0c84b8"
+        },
+        {
+         "group": "left",
+         "id": "a91bb55e-665b-4406-8c4c-fdd49ecf28f5"
+        }
+       ]
+      },
+      "id": "0827d732-5b72-4ddf-aed6-e4fabc01e6ab",
+      "zIndex": 13,
+      "data": {
+       "type": "tm.Store",
+       "name": "CloudTrail (API 로그)",
+       "description": "",
+       "outOfScope": false,
+       "reasonOutOfScope": "",
+       "threats": [
+        {
+         "status": "Open",
+         "severity": "Medium",
+         "title": "로깅 중지·로그 삭제로 흔적 은폐",
+         "type": "Repudiation",
+         "modelType": "STRIDE",
+         "description": "공격자가 CloudTrail을 끄거나 로그를 지우면 S3 접근 기록이 남지 않아 사고 조사가 불가능해진다.",
+         "mitigation": "- S3 데이터 이벤트 기록 활성화\n- 로그 파일 무결성 검증\n- 로그 버킷 객체 잠금(Object Lock)",
+         "id": "0e292440-6bec-4406-afeb-8a99c83e49be"
+        }
+       ],
+       "hasOpenThreats": true,
+       "isTrustBoundary": false,
+       "isALog": true,
+       "storesCredentials": false,
+       "isEncrypted": false,
+       "isSigned": false
+      }
+     },
+     {
+      "shape": "flow",
+      "attrs": {
+       "line": {
+        "stroke": "#333333",
+        "strokeWidth": 1,
+        "targetMarker": {
+         "name": "block"
+        },
+        "sourceMarker": {
+         "name": ""
+        },
+        "strokeDasharray": null
+       }
+      },
+      "width": 200,
+      "height": 100,
+      "zIndex": 10,
+      "labels": [
+       {
+        "markup": [
+         {
+          "tagName": "ellipse",
+          "selector": "labelBody"
+         },
+         {
+          "tagName": "text",
+          "selector": "labelText"
+         }
+        ],
+        "attrs": {
+         "labelText": {
+          "text": "1. 요청·업로드",
+          "textAnchor": "middle",
+          "textVerticalAnchor": "middle"
+         },
+         "labelBody": {
+          "ref": "labelText",
+          "refRx": "50%",
+          "refRy": "60%",
+          "fill": "#fff",
+          "strokeWidth": 0
+         }
+        },
+        "position": {
+         "distance": 0.5,
+         "args": {
+          "keepGradient": true,
+          "ensureLegibility": true
+         }
+        }
+       }
+      ],
+      "connector": "normal",
+      "data": {
+       "type": "tm.Flow",
+       "name": "1. 요청·업로드",
+       "description": "",
+       "outOfScope": false,
+       "reasonOutOfScope": "",
+       "hasOpenThreats": false,
+       "isBidirectional": false,
+       "isEncrypted": true,
+       "isPublicNetwork": true,
+       "protocol": "HTTPS",
+       "threats": []
+      },
+      "id": "80c0b455-a78e-4564-a1b1-4a7cd463ec0a",
+      "source": {
+       "cell": "9699005d-bcfd-4ddb-a087-054256b6e212",
+       "port": "389d8ab3-4b35-42b7-a824-0bacf28e954d"
+      },
+      "target": {
+       "cell": "7796f417-db8a-4bce-8560-871e3a969c91",
+       "port": "9491225b-c975-442d-a3f3-748643db6376"
+      },
+      "vertices": []
+     },
+     {
+      "shape": "flow",
+      "attrs": {
+       "line": {
+        "stroke": "#333333",
+        "strokeWidth": 1,
+        "targetMarker": {
+         "name": "block"
+        },
+        "sourceMarker": {
+         "name": ""
+        },
+        "strokeDasharray": null
+       }
+      },
+      "width": 200,
+      "height": 100,
+      "zIndex": 10,
+      "labels": [
+       {
+        "markup": [
+         {
+          "tagName": "ellipse",
+          "selector": "labelBody"
+         },
+         {
+          "tagName": "text",
+          "selector": "labelText"
+         }
+        ],
+        "attrs": {
+         "labelText": {
+          "text": "2. 응답 페이지",
+          "textAnchor": "middle",
+          "textVerticalAnchor": "middle"
+         },
+         "labelBody": {
+          "ref": "labelText",
+          "refRx": "50%",
+          "refRy": "60%",
+          "fill": "#fff",
+          "strokeWidth": 0
+         }
+        },
+        "position": {
+         "distance": 0.65,
+         "args": {
+          "keepGradient": true,
+          "ensureLegibility": true
+         }
+        }
+       }
+      ],
+      "connector": "normal",
+      "data": {
+       "type": "tm.Flow",
+       "name": "2. 응답 페이지",
+       "description": "",
+       "outOfScope": false,
+       "reasonOutOfScope": "",
+       "hasOpenThreats": false,
+       "isBidirectional": false,
+       "isEncrypted": true,
+       "isPublicNetwork": true,
+       "protocol": "HTTPS",
+       "threats": []
+      },
+      "id": "cd6b0c0f-94d3-48ab-8aab-b3fff6d80373",
+      "source": {
+       "cell": "7796f417-db8a-4bce-8560-871e3a969c91",
+       "port": "2c6b1943-79cc-47f0-8b0f-5c7ba98d71f4"
+      },
+      "target": {
+       "cell": "9699005d-bcfd-4ddb-a087-054256b6e212",
+       "port": "7074ddb2-c64f-456a-b0db-19464c47e820"
+      },
+      "vertices": [
+       {
+        "x": 410,
+        "y": 110
+       },
+       {
+        "x": 100,
+        "y": 110
+       }
+      ]
+     },
+     {
+      "shape": "flow",
+      "attrs": {
+       "line": {
+        "stroke": "#333333",
+        "strokeWidth": 1,
+        "targetMarker": {
+         "name": "block"
+        },
+        "sourceMarker": {
+         "name": "block"
+        },
+        "strokeDasharray": null
+       }
+      },
+      "width": 200,
+      "height": 100,
+      "zIndex": 10,
+      "labels": [
+       {
+        "markup": [
+         {
+          "tagName": "ellipse",
+          "selector": "labelBody"
+         },
+         {
+          "tagName": "text",
+          "selector": "labelText"
+         }
+        ],
+        "attrs": {
+         "labelText": {
+          "text": "3. SQL 쿼리/결과",
+          "textAnchor": "middle",
+          "textVerticalAnchor": "middle"
+         },
+         "labelBody": {
+          "ref": "labelText",
+          "refRx": "50%",
+          "refRy": "60%",
+          "fill": "#fff",
+          "strokeWidth": 0
+         }
+        },
+        "position": {
+         "distance": 0.5,
+         "args": {
+          "keepGradient": true,
+          "ensureLegibility": true
+         }
+        }
+       }
+      ],
+      "connector": "normal",
+      "data": {
+       "type": "tm.Flow",
+       "name": "3. SQL 쿼리/결과",
+       "description": "",
+       "outOfScope": true,
+       "reasonOutOfScope": "이번 범위(S3 데이터 유출 경로) 밖: 위협은 식별했으나 이번 설계에서 제외",
+       "hasOpenThreats": false,
+       "isBidirectional": true,
+       "isEncrypted": false,
+       "isPublicNetwork": false,
+       "protocol": "MySQL",
+       "threats": []
+      },
+      "id": "61100613-bf17-465f-93bc-f828e16038fc",
+      "source": {
+       "cell": "7796f417-db8a-4bce-8560-871e3a969c91",
+       "port": "1cdb7cb5-58cd-4b2e-afd2-5facd1ef1724"
+      },
+      "target": {
+       "cell": "e4d7d66b-fff8-49de-b438-ba1be45995c7",
+       "port": "9dbb5bec-04d1-4497-ab6f-436b1c1f7cb0"
+      },
+      "vertices": []
+     },
+     {
+      "shape": "flow",
+      "attrs": {
+       "line": {
+        "stroke": "#333333",
+        "strokeWidth": 1,
+        "targetMarker": {
+         "name": "block"
+        },
+        "sourceMarker": {
+         "name": "block"
+        },
+        "strokeDasharray": null
+       }
+      },
+      "width": 200,
+      "height": 100,
+      "zIndex": 10,
+      "labels": [
+       {
+        "markup": [
+         {
+          "tagName": "ellipse",
+          "selector": "labelBody"
+         },
+         {
+          "tagName": "text",
+          "selector": "labelText"
+         }
+        ],
+        "attrs": {
+         "labelText": {
+          "text": "4. 파일 저장/조회",
+          "textAnchor": "middle",
+          "textVerticalAnchor": "middle"
+         },
+         "labelBody": {
+          "ref": "labelText",
+          "refRx": "50%",
+          "refRy": "60%",
+          "fill": "#fff",
+          "strokeWidth": 0
+         }
+        },
+        "position": {
+         "distance": 0.5,
+         "args": {
+          "keepGradient": true,
+          "ensureLegibility": true
+         }
+        }
+       }
+      ],
+      "connector": "normal",
+      "data": {
+       "type": "tm.Flow",
+       "name": "4. 파일 저장/조회",
+       "description": "",
+       "outOfScope": false,
+       "reasonOutOfScope": "",
+       "hasOpenThreats": false,
+       "isBidirectional": true,
+       "isEncrypted": true,
+       "isPublicNetwork": false,
+       "protocol": "HTTPS (AWS API)",
+       "threats": []
+      },
+      "id": "f24095e5-0fe3-4fbd-9557-c873ee4f300a",
+      "source": {
+       "cell": "7796f417-db8a-4bce-8560-871e3a969c91",
+       "port": "1cdb7cb5-58cd-4b2e-afd2-5facd1ef1724"
+      },
+      "target": {
+       "cell": "5aea2202-a907-4ee2-9008-230b0e9cbef0",
+       "port": "39865b36-fcaa-462b-9230-1231592be403"
+      },
+      "vertices": [
+       {
+        "x": 580,
+        "y": 370
+       }
+      ]
+     },
+     {
+      "shape": "flow",
+      "attrs": {
+       "line": {
+        "stroke": "#333333",
+        "strokeWidth": 1,
+        "targetMarker": {
+         "name": "block"
+        },
+        "sourceMarker": {
+         "name": ""
+        },
+        "strokeDasharray": null
+       }
+      },
+      "width": 200,
+      "height": 100,
+      "zIndex": 10,
+      "labels": [
+       {
+        "markup": [
+         {
+          "tagName": "ellipse",
+          "selector": "labelBody"
+         },
+         {
+          "tagName": "text",
+          "selector": "labelText"
+         }
+        ],
+        "attrs": {
+         "labelText": {
+          "text": "5. 자격증명 요청",
+          "textAnchor": "middle",
+          "textVerticalAnchor": "middle"
+         },
+         "labelBody": {
+          "ref": "labelText",
+          "refRx": "50%",
+          "refRy": "60%",
+          "fill": "#fff",
+          "strokeWidth": 0
+         }
+        },
+        "position": {
+         "distance": 0.5,
+         "args": {
+          "keepGradient": true,
+          "ensureLegibility": true
+         }
+        }
+       }
+      ],
+      "connector": "normal",
+      "data": {
+       "type": "tm.Flow",
+       "name": "5. 자격증명 요청",
+       "description": "",
+       "outOfScope": false,
+       "reasonOutOfScope": "",
+       "hasOpenThreats": false,
+       "isBidirectional": false,
+       "isEncrypted": false,
+       "isPublicNetwork": false,
+       "protocol": "HTTP",
+       "threats": []
+      },
+      "id": "8da27150-cd2a-4475-9aa7-8d8cf9bff13f",
+      "source": {
+       "cell": "7796f417-db8a-4bce-8560-871e3a969c91",
+       "port": "04390be3-6b78-4b3b-9f37-595cb85e0ed1"
+      },
+      "target": {
+       "cell": "cfb68687-c238-4936-a8ff-8ec501c05fe5",
+       "port": "c4cb6885-8e85-4752-b3f3-5112439f8edc"
+      },
+      "vertices": []
+     },
+     {
+      "shape": "flow",
+      "attrs": {
+       "line": {
+        "stroke": "red",
+        "strokeWidth": 2.5,
+        "targetMarker": {
+         "name": "block"
+        },
+        "sourceMarker": {
+         "name": ""
+        },
+        "strokeDasharray": null
+       }
+      },
+      "width": 200,
+      "height": 100,
+      "zIndex": 10,
+      "labels": [
+       {
+        "markup": [
+         {
+          "tagName": "ellipse",
+          "selector": "labelBody"
+         },
+         {
+          "tagName": "text",
+          "selector": "labelText"
+         }
+        ],
+        "attrs": {
+         "labelText": {
+          "text": "6. IAM 자격증명",
+          "textAnchor": "middle",
+          "textVerticalAnchor": "middle"
+         },
+         "labelBody": {
+          "ref": "labelText",
+          "refRx": "50%",
+          "refRy": "60%",
+          "fill": "#fff",
+          "strokeWidth": 0
+         }
+        },
+        "position": {
+         "distance": 0.5,
+         "args": {
+          "keepGradient": true,
+          "ensureLegibility": true
+         }
+        }
+       }
+      ],
+      "connector": "normal",
+      "data": {
+       "type": "tm.Flow",
+       "name": "6. IAM 자격증명",
+       "description": "",
+       "outOfScope": false,
+       "reasonOutOfScope": "",
+       "hasOpenThreats": true,
+       "isBidirectional": false,
+       "isEncrypted": false,
+       "isPublicNetwork": false,
+       "protocol": "HTTP",
+       "threats": [
+        {
+         "status": "Open",
+         "severity": "Medium",
+         "title": "암호화되지 않은 자격증명 응답",
+         "type": "Information disclosure",
+         "modelType": "STRIDE",
+         "description": "IMDS 응답은 평문 HTTP로 전달되어, 요청을 위조할 수 있는 공격자가 응답의 자격증명을 그대로 받아볼 수 있다.",
+         "mitigation": "- IMDSv2 강제\n- 필요 없으면 IMDS 비활성화",
+         "id": "fc54bc28-0281-481a-b538-d12147dc317d"
+        }
+       ]
+      },
+      "id": "1c52230a-d699-4d38-9dd0-5118a9e3f5e7",
+      "source": {
+       "cell": "cfb68687-c238-4936-a8ff-8ec501c05fe5",
+       "port": "3dc5fa37-86a9-4223-ab28-d5569e8a4bf5"
+      },
+      "target": {
+       "cell": "7796f417-db8a-4bce-8560-871e3a969c91",
+       "port": "9491225b-c975-442d-a3f3-748643db6376"
+      },
+      "vertices": [
+       {
+        "x": 300,
+        "y": 380
+       },
+       {
+        "x": 300,
+        "y": 230
+       }
+      ]
+     },
+     {
+      "shape": "flow",
+      "attrs": {
+       "line": {
+        "stroke": "red",
+        "strokeWidth": 2.5,
+        "targetMarker": {
+         "name": "block"
+        },
+        "sourceMarker": {
+         "name": ""
+        },
+        "strokeDasharray": null
+       }
+      },
+      "width": 200,
+      "height": 100,
+      "zIndex": 10,
+      "labels": [
+       {
+        "markup": [
+         {
+          "tagName": "ellipse",
+          "selector": "labelBody"
+         },
+         {
+          "tagName": "text",
+          "selector": "labelText"
+         }
+        ],
+        "attrs": {
+         "labelText": {
+          "text": "7. 공개 URL로 직접 조회",
+          "textAnchor": "middle",
+          "textVerticalAnchor": "middle"
+         },
+         "labelBody": {
+          "ref": "labelText",
+          "refRx": "50%",
+          "refRy": "60%",
+          "fill": "#fff",
+          "strokeWidth": 0
+         }
+        },
+        "position": {
+         "distance": 0.5,
+         "args": {
+          "keepGradient": true,
+          "ensureLegibility": true
+         }
+        }
+       }
+      ],
+      "connector": "normal",
+      "data": {
+       "type": "tm.Flow",
+       "name": "7. 공개 URL로 직접 조회",
+       "description": "",
+       "outOfScope": false,
+       "reasonOutOfScope": "",
+       "hasOpenThreats": true,
+       "isBidirectional": false,
+       "isEncrypted": true,
+       "isPublicNetwork": true,
+       "protocol": "HTTPS",
+       "threats": [
+        {
+         "status": "Open",
+         "severity": "High",
+         "title": "공개 버킷을 통한 업로드 파일 유출",
+         "type": "Information disclosure",
+         "modelType": "STRIDE",
+         "description": "버킷이나 객체가 공개로 설정되어 있으면 URL만 알면 누구나 파일을 열람·목록 조회할 수 있다.",
+         "mitigation": "- S3 Block Public Access (계정·버킷 수준) 활성화\n- 공개 접근 대신 짧은 만료 시간의 Presigned URL 사용",
+         "id": "71ee7840-4312-4088-937f-35246717ae1d"
+        }
+       ]
+      },
+      "id": "6c0a8ff4-4ff1-410e-a39a-162cb81ad77a",
+      "source": {
+       "cell": "9699005d-bcfd-4ddb-a087-054256b6e212",
+       "port": "9cc4c74c-8cdc-4b08-8ad7-6045cd64002a"
+      },
+      "target": {
+       "cell": "5aea2202-a907-4ee2-9008-230b0e9cbef0",
+       "port": "1d2a3219-bc39-44fa-886c-1cf3d8f34141"
+      },
+      "vertices": [
+       {
+        "x": 100,
+        "y": 505
+       },
+       {
+        "x": 750,
+        "y": 505
+       }
+      ]
+     },
+     {
+      "shape": "flow",
+      "attrs": {
+       "line": {
+        "stroke": "#333333",
+        "strokeWidth": 1,
+        "targetMarker": {
+         "name": "block"
+        },
+        "sourceMarker": {
+         "name": ""
+        },
+        "strokeDasharray": null
+       }
+      },
+      "width": 200,
+      "height": 100,
+      "zIndex": 10,
+      "labels": [
+       {
+        "markup": [
+         {
+          "tagName": "ellipse",
+          "selector": "labelBody"
+         },
+         {
+          "tagName": "text",
+          "selector": "labelText"
+         }
+        ],
+        "attrs": {
+         "labelText": {
+          "text": "8. 로그인·설정 변경",
+          "textAnchor": "middle",
+          "textVerticalAnchor": "middle"
+         },
+         "labelBody": {
+          "ref": "labelText",
+          "refRx": "50%",
+          "refRy": "60%",
+          "fill": "#fff",
+          "strokeWidth": 0
+         }
+        },
+        "position": {
+         "distance": 0.5,
+         "args": {
+          "keepGradient": true,
+          "ensureLegibility": true
+         }
+        }
+       }
+      ],
+      "connector": "normal",
+      "data": {
+       "type": "tm.Flow",
+       "name": "8. 로그인·설정 변경",
+       "description": "",
+       "outOfScope": false,
+       "reasonOutOfScope": "",
+       "hasOpenThreats": false,
+       "isBidirectional": false,
+       "isEncrypted": true,
+       "isPublicNetwork": true,
+       "protocol": "HTTPS",
+       "threats": []
+      },
+      "id": "85cf79a2-c023-4570-ba6f-3178d9102cf4",
+      "source": {
+       "cell": "8b7794f7-9585-41a2-84f1-5f13d5b4bcc1",
+       "port": "fe7b5931-4c21-484d-a1dd-41aa694f49c7"
+      },
+      "target": {
+       "cell": "16920162-7c7e-4a95-8b4c-9da9ca39a02e",
+       "port": "22c7eaf4-bc0a-46fc-9ecd-05a03f1dd37a"
+      },
+      "vertices": []
+     },
+     {
+      "shape": "flow",
+      "attrs": {
+       "line": {
+        "stroke": "#333333",
+        "strokeWidth": 1,
+        "targetMarker": {
+         "name": "block"
+        },
+        "sourceMarker": {
+         "name": ""
+        },
+        "strokeDasharray": null
+       }
+      },
+      "width": 200,
+      "height": 100,
+      "zIndex": 10,
+      "labels": [
+       {
+        "markup": [
+         {
+          "tagName": "ellipse",
+          "selector": "labelBody"
+         },
+         {
+          "tagName": "text",
+          "selector": "labelText"
+         }
+        ],
+        "attrs": {
+         "labelText": {
+          "text": "9. API 호출 기록",
+          "textAnchor": "middle",
+          "textVerticalAnchor": "middle"
+         },
+         "labelBody": {
+          "ref": "labelText",
+          "refRx": "50%",
+          "refRy": "60%",
+          "fill": "#fff",
+          "strokeWidth": 0
+         }
+        },
+        "position": {
+         "distance": 0.5,
+         "args": {
+          "keepGradient": true,
+          "ensureLegibility": true
+         }
+        }
+       }
+      ],
+      "connector": "normal",
+      "data": {
+       "type": "tm.Flow",
+       "name": "9. API 호출 기록",
+       "description": "",
+       "outOfScope": false,
+       "reasonOutOfScope": "",
+       "hasOpenThreats": false,
+       "isBidirectional": false,
+       "isEncrypted": true,
+       "isPublicNetwork": false,
+       "protocol": "AWS 내부",
+       "threats": []
+      },
+      "id": "4d28ca48-e036-4ec2-b6f7-6f1d47e40de5",
+      "source": {
+       "cell": "16920162-7c7e-4a95-8b4c-9da9ca39a02e",
+       "port": "29535c4c-457c-44ec-9eab-ba8092a5f8ec"
+      },
+      "target": {
+       "cell": "0827d732-5b72-4ddf-aed6-e4fabc01e6ab",
+       "port": "a91bb55e-665b-4406-8c4c-fdd49ecf28f5"
+      },
+      "vertices": []
+     }
+    ]
+   }
+  ],
+  "diagramTop": 1,
+  "reviewer": "",
+  "threatTop": 20
+ }
+}
